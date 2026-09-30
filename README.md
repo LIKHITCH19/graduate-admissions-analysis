@@ -1,8 +1,8 @@
 # What actually drives graduate admission chances?
 
 A statistics project on 400 grad school applicants: GRE, TOEFL, CGPA, research experience and their
-Chance of Admit. It started as my final project for **DSCI 5180 – Introduction to Business Decision Process**
-(master's program, University of North Texas), where I did the analysis in Minitab. For this repo I rebuilt it in Python, checked every
+Chance of Admit. It started as my final project for DSCI 5180 (Introduction to Business Decision Process) at the
+University of North Texas, where I did the analysis in Minitab. For this repo I rebuilt it in Python, checked every
 number against the original Minitab output, and fixed a couple of things I got wrong the first time.
 
 ![CGPA vs Chance of Admit](images/eda_cgpa_vs_admit.png)
@@ -37,28 +37,27 @@ has a slightly heavier top end, but either way 9+ puts a student in roughly the 
 95% CI from a sample of 50: **(313.43, 319.69)**. The full-dataset mean (316.8) falls right in the middle.
 
 **3. The "75% average chance" claim couldn't be rejected with 40 students, but it doesn't hold up with 400.**
-With the original sample (n = 40): t = -0.973, p = 0.168, so we fail to reject H₀. But that test had only ~30% power.
+With the original sample (n = 40): t = -0.973, p = 0.168, so we fail to reject H0. But that test had only ~30% power.
 With all 400 applicants, the mean is 0.724 and p < 0.001, so the claim is rejected.
 Lesson: *"not significant" doesn't mean "true"*. Check the sample size before trusting a claim.
 
 **4. CGPA matters about 2.7x more than GRE.**
 
 ```
-Chance of Admit = -1.618 + 0.003051 × GRE + 0.1599 × CGPA        R² = 78.1%
+Chance of Admit = -1.618 + 0.003051*GRE + 0.1599*CGPA        (R-sq = 78.1%)
 ```
 
 ![standardized coefficients](images/m4_standardized_coefs.png)
 
-- +1 CGPA point → about **+16 percentage points** Chance of Admit
-- +10 GRE points → about **+3 percentage points**
-- Raising CGPA from 8.5 to 9.0 is worth about the same as **~26 extra GRE points**
+In plain numbers: one extra CGPA point adds about 16 percentage points to Chance of Admit, while 10 extra GRE
+points add about 3. Going from an 8.5 to a 9.0 CGPA is worth roughly the same as 26 more GRE points.
 
 ## What this means for the business
 
 - **Advisors / consultants:** CGPA should be the first thing to look at when assessing a profile. It explains
   more than GRE and is also the hardest to change late in the process, so it's the best early signal.
-- **Students:** once a GRE is in a reasonable range (~315+ for this pool), a retake buys relatively little.
-  Time is often better spent on the parts of the application that are still open.
+- **Students:** 10 GRE points are only worth about 3 percentage points here, so for someone already near the
+  pool average (~317), a retake buys relatively little. That time is probably better spent elsewhere.
 - **Anyone running surveys or making claims about averages:** a small sample can easily miss a real difference.
   For the counselor's claim, ~190+ responses would be needed to test it properly.
 
@@ -88,20 +87,11 @@ When I revisited the project I found a few things worth correcting:
 
 ## Repo structure
 
-```
-├── data/
-│   └── Admission_Predict.csv
-├── notebooks/
-│   ├── 01_data_exploration.ipynb
-│   ├── 02_module1_normal_distribution.ipynb
-│   ├── 03_module2_confidence_interval.ipynb
-│   ├── 04_module3_hypothesis_test.ipynb
-│   └── 05_module4_regression.ipynb
-├── minitab_output/      # original Minitab session output, for cross-checking
-├── src/utils.py         # data loading + plot style
-├── images/              # charts used in this README
-└── requirements.txt
-```
+- `data/` - the Kaggle csv + column notes
+- `notebooks/` - one notebook per module, plus `01_data_exploration.ipynb` for EDA
+- `minitab_output/` - original Minitab output, used to cross-check the Python numbers
+- `src/utils.py` - data loading (fixes the messy column names) and plot settings
+- `images/` - charts used in this README
 
 ## How to run
 
@@ -112,12 +102,8 @@ pip install -r requirements.txt
 jupyter notebook notebooks/
 ```
 
-Run the notebooks in order. Each one is self-contained, but 01 gives useful context for the rest.
+Run the notebooks in order. They each load the data on their own, but 01 is a good place to start.
 
 ## Tools
 
 Python (pandas, NumPy, SciPy, statsmodels, matplotlib), Jupyter, Minitab (original analysis)
-
----
-
-Likhit Vardhan Chiliveri · University of North Texas
