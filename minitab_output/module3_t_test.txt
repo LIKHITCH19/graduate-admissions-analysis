@@ -1,0 +1,17 @@
+One-Sample T
+
+Descriptive Statistics
+
+                            95% Upper Bound
+ N    Mean   StDev  SE Mean          for mu
+40  0.7300  0.1300   0.0206          0.7646
+
+mu: population mean of Sample
+
+Test
+
+Null hypothesis         H0: mu = 0.75
+Alternative hypothesis  H1: mu < 0.75
+
+T-Value  P-Value
+  -0.97    0.168

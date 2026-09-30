@@ -1,0 +1,9 @@
+One-Sample Z
+
+Descriptive Statistics
+
+ N    Mean  SE Mean  95% CI for mu
+50  316.56     1.60  (313.43, 319.69)
+
+mu: population mean of Sample
+Known standard deviation = 11.28

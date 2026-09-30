@@ -1,0 +1,8 @@
+Cumulative Distribution Function
+
+Normal with mean = 8.63 and standard deviation = 0.55
+
+ x  P( X <= x )
+ 9     0.749440
+
+=> P(X > 9.0) = 1 - 0.749440 = 0.2506
