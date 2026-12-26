@@ -1,6 +1,9 @@
 # Data
 
-`Admission_Predict.csv` is the 400-row version of the **Graduate Admissions** dataset by Mohan S Acharya on Kaggle:
+`Admission_Predict.csv` is the 400-row version of the **Graduate Admissions** dataset by Mohan S Acharya on Kaggle.
+`Admission_Predict_Ver1.1.csv` is the 500-row version from the same page: the same 400 rows plus 100 more. Notebook 06 uses
+the extra 100 as rows the model has not seen.
+
 https://www.kaggle.com/datasets/mohansacharya/graduate-admissions
 
 | Column | Description |
