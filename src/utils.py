@@ -10,7 +10,8 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import pandas as pd
 
-DATA_PATH = Path(__file__).resolve().parents[1] / "data" / "Admission_Predict.csv"
+DATA_DIR = Path(__file__).resolve().parents[1] / "data"
+DATA_PATH = DATA_DIR / "Admission_Predict.csv"
 IMG_DIR = Path(__file__).resolve().parents[1] / "images"
 
 # colors I'm using for all the charts so they look consistent in the README
